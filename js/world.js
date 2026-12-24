@@ -26,7 +26,8 @@ async function paint(){const id=++drawId,p=planet();try{net=net||readNet(await l
  if(id!==drawId)return;tg.clearRect(0,0,1024,512);layers.forEach(c=>tg.drawImage(c,0,0));texture.needsUpdate=true;
  water=layers[2].getContext('2d').getImageData(0,0,1024,512).data}catch(e){news('Откройте игру через сервер или GitHub Pages: так картинки не читаются')}}
 function wet(p){if(!water)return false;let u=Math.atan2(p.z,-p.x)/(2*Math.PI);u=(u+1)%1;const v=Math.acos(Math.max(-1,Math.min(1,p.y)))/Math.PI;return water[((Math.min(511,v*512|0))*1024+(u*1024|0))*4+3]>127}
-const land=()=>{let p,i=0;do p=new V().randomDirection();while(wet(p)&&i++<200);return p};
+const randomDir=()=>{const y=Math.random()*2-1,a=Math.random()*2*Math.PI,r=Math.sqrt(1-y*y);return new V(r*Math.cos(a),y,r*Math.sin(a))};
+const land=()=>{let p,i=0;do p=randomDir();while(wet(p)&&i++<200);return p};
 const emo={};function sprite(e){if(!emo[e]){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.beginPath();g.arc(32,32,31,0,7);g.fill();g.font='38px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,32,35);emo[e]=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false})}return emo[e]}
 let folk=[],follow=null;
 function makeBody(r){const root=new THREE.Group(),body=new THREE.Group();root.add(body);body.position.y=.27;
