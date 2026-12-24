@@ -1,0 +1,18 @@
+*{box-sizing:border-box;font-family:ui-rounded,"SF Pro Rounded",Nunito,system-ui;color:#eef0ff}
+body{margin:0;min-height:100vh;background:radial-gradient(#ffc53d 1.5px,#0000 2.5px) 0 0/97px 113px,radial-gradient(#ff9a4d 1px,#0000 2px) 40px 60px/71px 89px,linear-gradient(#1b1f55,#35307a 60%,#59408c) fixed}
+main{max-width:520px;margin:auto;padding:12px 16px 100px;text-align:center}main[hidden]{display:none}
+h1,h2{font-weight:700;margin:12px 0 8px;text-align:left}h2{font-size:1.15rem}
+button,input{background:#4a52b0;border:0;border-radius:99px;padding:10px 16px;font-size:1rem;cursor:pointer;transition:transform .15s}button:active{transform:scale(.9)}button:disabled{opacity:.45}.on{background:#ff9a4d;color:#24184a}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+#stage{position:relative;height:56vh;border-radius:32px;overflow:hidden;background:#10133c66}#gl{width:100%;height:100%;touch-action:none}
+#news{position:absolute;bottom:4px;left:10px;right:10px;margin:0;font-size:.9rem;pointer-events:none}
+#people button{display:grid;justify-items:center;border-radius:24px;animation:bob 2s ease-in-out infinite}#people img{width:64px}
+@keyframes bob{50%{translate:0 -4px}}@keyframes pop{from{scale:.6;opacity:0}}
+dialog{background:#2d2f74;border:0;border-radius:32px;text-align:center;width:min(320px,90vw)}dialog[open]{animation:pop .3s}dialog img{width:100px;animation:bob 1.2s infinite}dialog input{width:100%;text-align:center}
+meter{width:120px}
+.wheels{display:flex;gap:16px}label{flex:1}
+.wheel{height:120px;overflow-y:scroll;scroll-snap-type:y mandatory;border-radius:28px;background:#10133c88;scrollbar-width:none;padding:40px 0;mask:linear-gradient(#0003,#000 40% 60%,#0003)}.wheel div{height:40px;scroll-snap-align:center;font-size:1.6rem;line-height:40px}
+#sky svg{width:100%;max-height:46vh}#star{fill:#ffc53d;stroke:#ff9a4d;stroke-width:7;stroke-linejoin:round}#rays{stroke:#ffd873;stroke-width:3;stroke-linecap:round;animation:spin 60s linear infinite}@keyframes spin{to{rotate:360deg}}
+.bar{height:18px;border-radius:99px;background:#10133c;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffc53d,#ff9a4d)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#171a4a;border-radius:28px 28px 0 0}nav button{font-size:1.6rem;min-width:90px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

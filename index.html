@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>miniPl</title><link rel="stylesheet" href="style.css">
+<body>
+<main id="home">
+ <h1>Список планет</h1><div id="planets" class="row"></div>
+ <div id="stage"><canvas id="gl"></canvas><p id="news">Крутите планету и нажимайте на жителей</p></div>
+ <h2>Меню украшений</h2><div id="skins"></div><button id="gift"></button>
+ <h2>Список жителей</h2><div id="people" class="row"></div>
+ <div class="row"><button data-do="all">Экспорт всего</button><button data-do="planet">Экспорт планеты</button><button data-do="import">Импорт</button><input id="file" type="file" accept=".json" hidden></div>
+</main>
+<main id="breath" hidden>
+ <h1>Таймер дыхания</h1><div class="wheels"><label>минут<div class="wheel" id="wMin"></div></label><label>вдохов в минуту<div class="wheel" id="wRate"></div></label></div>
+ <div id="sky"><svg viewBox="-100 -100 200 200"><g id="rays"></g><path id="star"/></svg></div>
+ <p id="phase">Нажмите «Начать»</p><button id="go">Начать</button>
+ <div class="bar"><i id="fill"></i></div><p id="left"></p>
+</main>
+<nav><button data-page="home" aria-label="Планета">●</button><button data-page="breath" aria-label="Дыхание">★</button></nav>
+<dialog id="card"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/manifest.js"></script><script src="js/state.js"></script><script src="js/world.js"></script><script src="js/ui.js"></script>
