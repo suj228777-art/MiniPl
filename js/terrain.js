@@ -44,8 +44,3 @@ Object.entries({spin:'Крутить',hill:'⛰ Гора',crack:'🕳 Расще
  b.onclick=()=>{tool=k;[...bar.children].forEach(x=>x.className=x===b?'on':'');news(k==='spin'?'Крутите планету и нажимайте на жителей':'Нажмите на планету')};bar.append(b)});
 const reset=document.createElement('button');reset.textContent='Сбросить ландшафт';bar.append(reset);
 reset.onclick=()=>{if(!confirm('Убрать все горы, расщелины и деревья на этой планете? Жители и расцветки останутся.'))return;planet().hills=[];planet().trees=[];save();reshape();news('Ландшафт сброшен')};
-const skins=document.getElementById('skins');
-new MutationObserver(()=>{if(document.getElementById('treeRow'))return;const row=document.createElement('div');row.id='treeRow';row.className='row';row.append('Деревья');
- for(const name in TREES){const b=document.createElement('button');b.textContent=name;b.className=palette()===TREES[name]?'on':'';
-  b.onclick=()=>{planet().treeSkin=name;save();reshape();[...row.children].forEach(x=>x.className=x===b?'on':'')};row.append(b)}
- skins.append(row)}).observe(skins,{childList:true});
