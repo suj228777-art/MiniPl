@@ -2,7 +2,7 @@
 const LIMIT={hill:8,crack:5,tree:30},ICON={hill:'гор',crack:'расщелин',tree:'деревьев'};
 let tool='spin';
 // расцветки деревьев: название: [ствол, низ, середина, верх]. Новую добавьте строкой
-const TREES={'базовый':['#8a5a3c','#2f9e6e','#3fba7d','#62d195'],'сакура':['#8a5a4c','#e8749f','#f593b7','#ffbdd3'],'осень':['#7a4a32','#c8552f','#e8842f','#ffb83d'],'зимний':['#6d5a6e','#7fa8d8','#a9cbea','#eef6ff'],'космос':['#4b3f72','#5a47b8','#8060d0','#b78cf0']};
+const TREES={'базовый':['#8a5a3c','#2f9e6e','#3fba7d','#62d195'],'розовый':['#8a5a4c','#e8749f','#f593b7','#ffbdd3'],'осень':['#7a4a32','#c8552f','#e8842f','#ffb83d'],'зимний':['#6d5a6e','#7fa8d8','#a9cbea','#eef6ff'],'космос':['#4b3f72','#5a47b8','#8060d0','#b78cf0']};
 const palette=()=>TREES[planet().treeSkin]||TREES['базовый'];const forms=()=>planet().hills||(planet().hills=[]),trees=()=>planet().trees||(planet().trees=[]);
 const vec=a=>new V(a[0],a[1],a[2]),smooth=x=>x<=0?0:x*x*(3-2*x);
 function shape(n,f){const d=vec(f.d),a=n.angleTo(d);if(a>.4)return 0;
@@ -44,8 +44,3 @@ Object.entries({spin:'Крутить',hill:'⛰ Гора',crack:'🕳 Расще
  b.onclick=()=>{tool=k;[...bar.children].forEach(x=>x.className=x===b?'on':'');news(k==='spin'?'Крутите планету и нажимайте на жителей':'Нажмите на планету')};bar.append(b)});
 const reset=document.createElement('button');reset.textContent='Сбросить ландшафт';bar.append(reset);
 reset.onclick=()=>{if(!confirm('Убрать все горы, расщелины и деревья на этой планете? Жители и расцветки останутся.'))return;planet().hills=[];planet().trees=[];save();reshape();news('Ландшафт сброшен')};
-const skins=document.getElementById('skins');
-new MutationObserver(()=>{if(document.getElementById('treeRow'))return;const row=document.createElement('div');row.id='treeRow';row.className='row';row.append('Деревья');
- for(const name in TREES){const b=document.createElement('button');b.textContent=name;b.className=palette()===TREES[name]?'on':'';
-  b.onclick=()=>{planet().treeSkin=name;save();reshape();[...row.children].forEach(x=>x.className=x===b?'on':'')};row.append(b)}
- skins.append(row)}).observe(skins,{childList:true});
