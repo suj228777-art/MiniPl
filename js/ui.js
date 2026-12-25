@@ -18,7 +18,8 @@ function claim(){while(S.pending>0&&planet().residents.length<10){const r=newRes
 function download(type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'miniPl',type,data},null,1)]));a.download=`miniPl-${type}.json`;a.click()}
 // импорт проверяется, чтобы чужой файл не сломал сохранение
 const okR=r=>r&&typeof r.name==='string'&&['body','left','right','eyes'].every(k=>/^#[0-9a-f]{6}$/i.test(r[k]))&&r.traits&&Object.keys(TRAITS).every(k=>r.traits[k]>=1&&r.traits[k]<=10);
-const okP=p=>p&&typeof p.name==='string'&&p.skin&&Object.keys(LAYERS).every(l=>/^[^\/\\.]+$/.test(p.skin[l]))&&Array.isArray(p.residents)&&p.residents.length<=10&&p.residents.every(okR);
+const okP=p=>p&&typeof p.name==='string'&&p.skin&&Object.keys(LAYERS).every(l=>/^[^\/\\.]+$/.test(p.skin[l]))&&Array.isArray(p.residents)&&p.residents.length<=10&&p.residents.every(okR)&&okT(p);
+const okV=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite),okT=p=>(p.trees||[]).length<=30&&(p.trees||[]).every(okV)&&(p.hills||[]).length<=13&&(p.hills||[]).every(f=>(f.kind==="hill"||f.kind==="crack")&&okV(f.d));
 $('file').onchange=async e=>{try{const {app,type,data}=JSON.parse(await e.target.files[0].text());if(app!=='miniPl')throw 0;
  if(type==='all'){if(!data.planets.length||!data.planets.every(okP)||!Object.keys(LAYERS).every(l=>Array.isArray(data.unlocked[l]))||!confirm('Заменить все данные игры?'))throw 0;S=data}
  else if(type==='planet'){if(!okP(data))throw 0;data.id=uid();S.planets.push(data);S.cur=data.id}
