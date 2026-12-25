@@ -3,10 +3,12 @@ function el(tag,text,parent,fn){const e=document.createElement(tag);e.textConten
 function render(){const p=planet();['planets','skins','people'].forEach(i=>$(i).innerHTML='');
  S.planets.forEach(q=>el('button',`${q.name} (${q.residents.length}/10)`,$('planets'),()=>{S.cur=q.id;refresh()}).className=q.id===p.id?'on':'');
  const add=el('button','Новая планета',$('planets'),()=>{const n=newPlanet(S.planets.length+1);S.planets.push(n);S.cur=n.id;claim();refresh()});add.disabled=S.planets.some(q=>q.residents.length<10);
- for(const l in LAYERS){const row=el('div','',$('skins'));row.className='row';el('span',LAYERS[l],row);S.unlocked[l].forEach(n=>el('button',n==='base'?'базовый':n,row,()=>{p.skin[l]=n;save();render();paint()}).className=p.skin[l]===n?'on':'')}
- const g=$('gift'),used=S.gift===new Date().toDateString(),left=Object.keys(LAYERS).flatMap(l=>MANIFEST[l].filter(n=>!S.unlocked[l].includes(n)).map(n=>[l,n]));
+ const DECOR={...LAYERS,tree:'Деревья'},names=l=>l==='tree'?Object.keys(TREES):MANIFEST[l];
+ S.unlocked.tree=S.unlocked.tree||['базовый'];S.planets.forEach(q=>{if(q.treeSkin==='сакура')q.treeSkin='розовый';if(TREES[q.treeSkin]&&!S.unlocked.tree.includes(q.treeSkin))S.unlocked.tree.push(q.treeSkin)});
+ for(const l in DECOR){const row=el('div','',$('skins'));row.className='row';el('span',DECOR[l],row);S.unlocked[l].forEach(n=>el('button',n==='base'?'базовый':n,row,()=>{if(l==='tree'){p.treeSkin=n;reshape()}else{p.skin[l]=n;paint()}save();render()}).className=(l==='tree'?p.treeSkin||'базовый':p.skin[l])===n?'on':'')}
+ const g=$('gift'),used=S.gift===new Date().toDateString(),left=Object.keys(DECOR).flatMap(l=>names(l).filter(n=>!S.unlocked[l].includes(n)).map(n=>[l,n]));
  g.disabled=used||!left.length;g.textContent=!left.length?'Все украшения собраны':used?'Новое украшение будет завтра':'Забрать украшение дня';
- g.onclick=()=>{const [l,n]=rnd(left);S.unlocked[l].push(n);S.gift=new Date().toDateString();save();render();news(`Подарок: ${LAYERS[l].toLowerCase()} «${n}»`)};
+ g.onclick=()=>{const [l,n]=rnd(left);S.unlocked[l].push(n);S.gift=new Date().toDateString();save();render();news(`Подарок: ${DECOR[l].toLowerCase()} «${n}»`)};
  if(!p.residents.length)el('p','Пока никого. Подышите 5 минут, и житель прилетит.',$('people'));
  p.residents.forEach((r,i)=>{const b=el('button','',$('people'),()=>{follow=folk.find(f=>f.r===r);openCard(r)});el('img','',b).src=portrait(r);el('span',r.name,b);b.style.animationDelay=i*.17+'s'})}
 function refresh(){save();render();paint().then(populate)}
