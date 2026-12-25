@@ -25,7 +25,9 @@ function act(f,ev,dt){const i=ev.who.indexOf(f),n=ev.who.length,spin=ev.type==='
  if(turn&&!(f.jump>0)&&['ball','gift','summit'].includes(ev.type))f.jump=.6;
  if(f.say<0){const e={ball:'⚽',gift:turn?'🥳':'💝',ring:'🎵',fire:rnd(['✨','📖','😌','🍡']),train:'🚂',summit:rnd(['🚩','🤩','🔭']),quarrel:ev.t<4?rnd(['😠','💢']):rnd(['🥺','🤝','💛'])}[ev.type];if(Math.random()<dt*1.5)say(f,e,1.5)}
  if(ev.type==='quarrel'&&ev.t<4)f.body.rotation.z=Math.sin(ev.t*22)*.15}
-const soloUpdate=update;update=(f,dt,time)=>{const ev=f.ev;if(ev)act(f,ev,dt);soloUpdate(f,dt,time);if(ev&&ev.type==='quarrel'&&ev.play&&ev.t<4)f.body.rotation.z=Math.sin(ev.t*22)*.18;
+const soloUpdate=update;update=(f,dt,time)=>{try{social(f,dt,time)}catch(e){console.error(e);events=[];folk.forEach(o=>o.ev=null);wait=30;soloUpdate(f,dt,time)}};
+// ошибка в общем занятии не должна останавливать планету
+const social=(f,dt,time)=>{const ev=f.ev;if(ev)act(f,ev,dt);soloUpdate(f,dt,time);if(ev&&ev.type==='quarrel'&&ev.play&&ev.t<4)f.body.rotation.z=Math.sin(ev.t*22)*.18;
  if(f!==folk[0])return;
  for(const e of [...events]){e.t+=dt;
   if(!e.play){if(e.who.every((w,i)=>w.p.angleTo(e.c)<.27)){e.play=true;e.t=0}else if(e.t>16)finish(e);continue}
